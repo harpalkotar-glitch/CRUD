@@ -26,14 +26,16 @@ function UpdateUser() {
 
   const handleUpdate = (e) => {
     e.preventDefault();
-
-    // email ko exclude karke sirf baki fields update karenge
     const { email, ...updateValues } = values;
 
-   axios.put(`http://localhost:5000/users/${id}`, updateValues)
-    .then(() => navigate("/"))
-    .catch(err => console.log(err));
-};
+    axios.put(`http://localhost:5000/users/${id}`, updateValues)
+      .then(() => navigate("/"))
+      .catch(err => console.log(err));
+  };
+
+  const handleCancel = () => {
+    navigate("/"); // bina update kiye list page par redirect
+  };
 
   return (
     <div className="form-container">
@@ -60,8 +62,8 @@ function UpdateUser() {
           type="text"
           value={values.phone}
           onChange={e => setValues({ ...values, phone: e.target.value })}
-          max={10}
-          min={10}
+          maxLength={10}
+          minLength={10}
           required
         />
 
@@ -81,9 +83,18 @@ function UpdateUser() {
           required
         />
 
-        <button type="submit" className="btn-update">
-          ✅ Save Changes
-        </button>
+        <div className="form-actions">
+          <button type="submit" className="btn-update">
+            Save Changes
+          </button>
+          <button
+            type="button"
+            className="btn-update "
+            onClick={handleCancel}
+          >
+            Cancel
+          </button>
+        </div>
       </form>
     </div>
   );
