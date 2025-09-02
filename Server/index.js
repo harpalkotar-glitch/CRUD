@@ -37,17 +37,16 @@ app.post("/users", (req, res) => {
 });
 
 // SOFT DELETE API
-// DELETE USER API
 app.delete("/users/:id", (req, res) => {
   const id = req.params.id;
-  const sql = "DELETE FROM student WHERE id = ?";
+  const sql = "UPDATE student SET deleted_at = NOW() WHERE id = ?";
 
   db.query(sql, [id], (err, result) => {
     if (err) {
-      console.error("Error in deleting user:", err);
+      console.error("Error in soft deleting user:", err);
       return res.status(500).json({ error: "Database error" });
     }
-    return res.json({ message: "User deleted successfully" });
+    return res.json({ message: "User soft deleted successfully" });
   });
 });
 
